@@ -49,7 +49,7 @@ var paymentDetails = {
     'mp_verification_key' : '<vkey123>', 
 
     // Mandatory String. Payment values.
-    'mp_amount' : '1.10',, // Minimum 1.01
+    'mp_amount' : '1.10', // Minimum 1.01
     'mp_order_ID' : '<orderid123>', 
     'mp_currency' : 'MYR',
     'mp_country' : 'MY',  
