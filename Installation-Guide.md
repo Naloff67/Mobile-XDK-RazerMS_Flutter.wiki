@@ -158,9 +158,11 @@ Note : You can ignore other parameters and values not stated above and it will s
 
 - "Communication Error" - Error starting a payment process due to several possible reasons, please contact Razer Merchant Services support should the error persists.
 
-Internet not available
-API credentials (username, password, merchant id, verify key)
-Razer Merchant Services server offline.
+#### Possible reasons
+
+1. Internet not available
+2. API credentials (username, password, merchant id, verify key)
+3. Razer Merchant Services server offline.
 
 ### The End 
 
