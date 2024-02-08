@@ -9,8 +9,10 @@ dependencies:
   rms_mobile_xdk_flutter: ^version_number
 ```
 
-Note: Replace `version_number` with the version of `rms_mobile_xdk_flutter`, it's recommended to use the latest stable version. 
+#### Sample
+<img src ='https://github.com/Naloff67/Mobile-XDK-RazerMS_Flutter/assets/89504625/381ebce4-fa29-4891-83a1-bf1226a7c007'> 
 
+Note: Replace `version_number` with the version of `rms_mobile_xdk_flutter`, it's recommended to use the latest stable version. 
 
 2. Save `pubspec.yaml` file, After adding the dependency.
 
@@ -20,6 +22,8 @@ Note: Replace `version_number` with the version of `rms_mobile_xdk_flutter`, it'
 flutter pub get
 ```
 
+#### Sample 
+![image](https://github.com/Naloff67/Mobile-XDK-RazerMS_Flutter/assets/89504625/9c3ce607-aab8-43f1-a455-a5013d491eb3)
 
 Note :  This command fetches the dependencies listed in your `pubspec.yaml` file, including `rms_mobile_xdk_flutter`, and adds them to your project. 
 
@@ -29,12 +33,14 @@ Note :  This command fetches the dependencies listed in your `pubspec.yaml` file
 import 'package:rms_mobile_xdk_flutter/rms_mobile_xdk_flutter.dart';
 
 ```
+#### Sample 
 
+![image](https://github.com/Naloff67/Mobile-XDK-RazerMS_Flutter/assets/89504625/ab357c0a-6e52-4fc0-82bc-d04f990e1fea)
 ## Prepare the Payment Detail Object 
 
-To Use `rms_mobile_xdk_flutter`, you will need the method below. If you ever get lost you can use the example project provided in this git so you can follow along. 
+To Use `rms_mobile_xdk_flutter`, you will need the method below. 
 
-Note : text with `< >` you will need to remove and place your String. 
+Note : text with `<>` you will need to remove and place your String. 
 
 ```
 var paymentDetails = {
@@ -128,6 +134,12 @@ var paymentDetails = {
 };
 ```
 
+## To start the payment module 
+```
+   String? result = await MobileXDK.start(paymentDetails);
+   print("Result" + result!);
+```
+
 ## XDK built-in checksum validator caveats
 
 
@@ -147,7 +159,7 @@ chksum = MD5(mp_merchant_ID + results.msgType + results.txn_ID + results.amount 
 {"status_code":"11","amount":"1.01","chksum":"34a9ec11a5b79f31a15176ffbcac76cd","pInstruction":0,"msgType":"C6","paydate":1459240430,"order_id":"3q3rux7dj","err_desc":"","channel":"Credit","app_code":"439187","txn_ID":"6936766"}
 ```
 
-### Pararements and meaning
+### Parameter and meaning
 
 - "status_code" - "00" for Success, "11" for Failed, "22" for *Pending.(*Pending status only applicable to cash channels only)
 - "amount" - The transaction amount
@@ -176,4 +188,6 @@ Note : You can ignore other parameters and values not stated above and it will s
 
 ### The End 
 
-That's it! You've successfully added the **rms_mobile_xdk_flutter** package to your Flutter project and can now leverage it's features within your application !
+That's it! You've successfully added the **rms_mobile_xdk_flutter** package to your Flutter project and can now leverage its features within your application !
+
+Note : If you ever get lost you can use the example project provided in this git so you can follow along.
