@@ -44,15 +44,14 @@ import 'package:rms_mobile_xdk_flutter/rms_mobile_xdk_flutter.dart';
 
 ## Prepare the Payment Detail Object 
 
-To Use `rms_mobile_xdk_flutter`, you will need the method outlined below. 
+To Use `rms_mobile_xdk_flutter`, you will need the object outlined below. There are 2 types of fields. Mandatory you must fill in with the correct credentials. Optional fields
 
 Note: Text within `< >` placeholders should be replaced with your own string.
 
 
+
 ```
 var paymentDetails = {
-    // Optional, REQUIRED when use online Sandbox environment and account credentials.
-    'mp_dev_mode': false,
 
     // Mandatory String. Values obtained from Razer Merchant Services.
     'mp_username' : '<username>',
@@ -67,7 +66,16 @@ var paymentDetails = {
     'mp_currency' : 'MYR',
     'mp_country' : 'MY',  
     
-    // Optional String.
+};
+```
+
+Below are the optional fields, depending on your business preference you may add to the  `var paymentDetails` object for you to use. 
+
+```
+// Optional, REQUIRED when use online Sandbox environment and account credentials.
+    'mp_dev_mode': false,
+
+// Optional String.
     'mp_channel' : '', // Use 'multi' for all available channels option. For individual channel seletion, please refer to https://github.com/RazerMS/rms-mobile-xdk-examples/blob/master/channel_list.tsv
     'mp_bill_description' : '',
     'mp_bill_name' : '',
@@ -86,7 +94,7 @@ var paymentDetails = {
     'mp_bin_lock_err_msg': 'Only UOB allowed',
     
     // WARNING! FOR TRANSACTION QUERY USE ONLY, DO NOT USE THIS ON PAYMENT PROCESS.
-    // Optional, provide a valid cash channel transaction id here will display a payment instruction screen. Required if mp_request_type is 'Receipt'.
+    // Optional, provide a valid cash channel transaction id here will display a payment instruction screen. Required if mp_request_type      is 'Receipt'.
     'mp_transaction_id': '',
     // Optional, use 'Receipt' for Cash channels, and 'Status' for transaction status query.
     'mp_request_type': '',
@@ -138,8 +146,12 @@ var paymentDetails = {
 
     // Optional for channels restriction, this option has less priority than mp_allowed_channels.
     'mp_disabled_channels': ['credit']  
-};
 ```
+
+For more descriptive explanation on each parameter fields, you can view the provided file below : 
+
+[XDK parameters reference](https://github.com/Naloff67/Mobile-XDK-RazerMS_Flutter/files/14415257/XDK.parameters.reference.-.Sheet1.pdf)
+
 
 ## To start the payment module 
 ```
